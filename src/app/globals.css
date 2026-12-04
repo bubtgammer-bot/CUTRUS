@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #fcf7f3;
+  --color-cream: #f7ede6;
+  --color-blush: #f6ded8;
+  --color-rose: #b4626f;
+  --color-wine: #7a2540;
+  --color-burgundy: #5a1830;
+  --color-champagne: #c8a472;
+  --color-beige: #e9dccd;
+  --color-charcoal: #2b2327;
+  --color-muted: #7d6e73;
+  --color-sage: #587766;
+  --font-serif: var(--font-bodoni, "Bodoni Moda"), "Bodoni Moda", "Libre Bodoni", Bodoni, Didot, "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-hanken, "Hanken Grotesk"), "Hanken Grotesk", "DM Sans", Inter, system-ui, sans-serif;
+  --shadow-soft: 0 6px 22px -8px rgb(90 24 48 / 0.14);
+  --shadow-lift: 0 18px 44px -18px rgb(90 24 48 / 0.30);
+}
+
+@layer base {
+  body { @apply bg-ivory font-sans text-charcoal antialiased; }
+  h1, h2, h3 { font-family: var(--font-serif); }
+  :focus-visible { outline: 2px solid var(--color-wine); outline-offset: 2px; }
+  img { max-width: 100%; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .card { @apply rounded-2xl bg-white shadow-soft; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-wine px-6 text-sm font-semibold text-white transition hover:bg-burgundy active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-light { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-beige bg-white px-5 text-sm font-semibold text-charcoal transition hover:border-rose; }
+  .btn-sm { @apply min-h-9 px-4 text-xs; }
+  .input { @apply min-h-11 w-full rounded-xl border border-beige bg-white px-3.5 py-2 text-sm outline-none transition focus:border-rose focus:ring-2 focus:ring-blush; }
+  .label { @apply mb-1.5 block text-xs font-semibold text-muted; }
+  .pill { @apply inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold; }
+  .h-section { @apply text-lg font-semibold sm:text-2xl; }
+  .prose-c h2 { @apply mb-2 mt-7 text-xl; }
+  .prose-c p, .prose-c li { @apply text-[15px] leading-7 text-charcoal/80; }
+  .prose-c ul { @apply list-disc pl-5; }
+  .prose-c p { @apply mb-3; }
+  .no-bar { scrollbar-width: none; } .no-bar::-webkit-scrollbar { display: none; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .5s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media print { .no-print { display: none !important; } body { background: #fff; } }

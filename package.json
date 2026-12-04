@@ -1,0 +1,37 @@
+{
+  "name": "cutrus",
+  "version": "1.0.0-rc.2",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.9" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint .",
+    "test:db": "bash tests/db/setup.sh && python3 tests/db/run_tests.py",
+    "test:e2e": "bash tests/db/setup.sh cutrus_e2e && node tests/harness/run.mjs test",
+    "test:server": "bash tests/db/setup.sh cutrus_routes && node tests/harness/routes.mjs",
+    "preview:offline": "bash tests/db/setup.sh cutrus_preview && node tests/harness/run.mjs preview"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.0.0",
+    "framer-motion": "^12.0.0",
+    "next": "^16.3.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.170.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.3.0",
+    "tailwindcss": "^4.3.0",
+    "typescript": "^5.9.0"
+  }
+}

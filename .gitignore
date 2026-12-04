@@ -1,0 +1,9 @@
+node_modules
+.next
+.env
+.env.local
+.env*.local
+*.tsbuildinfo
+tests/harness/.out
+tests/db/__pycache__
+tests/harness/_entry.tsx
